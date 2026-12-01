@@ -7,7 +7,7 @@
 const PG_DEF={
  unitInduk:"UIP3B SULAWESI",unitPelaksana:"UPT MAKASSAR",unitLayanan:"ULTG PAREPARE",kota:"Parepare",
  ptInduk:"PT PLN (PERSERO) UNIT INDUK PENYALURAN DAN PUSAT PENGATUR BEBAN SULAWESI",
- kodeUnit:"",zona:"WITA",jenisDef:"Corrective Action",koordDef:"",
+ kodeUnit:"",logoOn:"1",zona:"WITA",jenisDef:"Corrective Action",koordDef:"",
  mgrNama:"",mgrNip:"",mgrJab:"MANAGER",mgrUptJab:"Manager UPT/UP2B",
  asmanNama:"",asmanNip:"",asmanJab:"ASMAN/ MUL",asmanAjuJab:"Assistant Manager ... / MULP ...",
  mdNama:"",mdNip:"",mdJab:"MD/MDPU",
@@ -68,6 +68,8 @@ function pgNamaBerkas(list,kode){const bt=pgBulanTeks(list),base=kode==="ALL"?"P
  return(base+nm+(bt?" "+bt:"")).replace(/\s+/g," ").trim()+".pdf"}
 /* ================= tata letak ================= */
 const PG_L=64,PG_R=531.28,PG_W=PG_R-PG_L,PG_FS=10.5,PG_LH=14.2;
+/* bila logo ditampilkan, semua isi halaman diturunkan satu baris (PG_SHIFT) agar ada ruang untuk logo PLN di kanan atas; logo: x kanan = PG_R, y atas = 30 pt */
+const PG_SHIFT=PG_LH,PG_LOGO_W=80;
 function pgTools(){const it=[];return{it,
  T:(x,b,s,t,o)=>{o=o||{};it.push({k:"t",x,y:b-.905*s,s,t:String(t),b:!!o.b,i:!!o.i,u:!!o.u,a:o.a||"l"})},
  Ln:(x1,y1,x2,y2,w)=>it.push({k:"l",x1,y1,x2,y2,w:w||.7}),
@@ -173,11 +175,11 @@ function pgLayoutF02(list,S,pk){S={...PG_DEF,...S};pk=pk||{};const pages=[],L=PG
  const lk=spWrap(uniq(list.map(c=>c.lokasi)).join(", ")||pgDot(60),PG_R-L-138,PG_FS,0,false);T(L,y+(PG_LH+2)*2,PG_FS,"Lokasi pekerjaan");T(L+130,y+(PG_LH+2)*2,PG_FS,":");lk.forEach((t,i)=>T(L+138,y+(PG_LH+2)*2+i*PG_LH,PG_FS,t));
  y+=(PG_LH+2)*2+lk.length*PG_LH+4;T(L,y,PG_FS,"Jenis dan uraian pekerjaan lembur");y+=PG_LH;
  const ur=spWrap(uniq(list.map(c=>c.uraian)).join("; ")||pgDot(100),PG_W,PG_FS,0,false);ur.forEach((t,i)=>T(L,y+i*PG_LH,PG_FS,t));y+=ur.length*PG_LH+8;
- const TAIL=118,LIM=806;let cur=first,i=0,top=y;const data=list.length?list:[pgBlank(S)];
+ const TAIL=118,LIM=806-PG_SHIFT;let cur=first,i=0,top=y;const data=list.length?list:[pgBlank(S)];
  while(true){const rows=[hdr()];let h=34;while(i<data.length&&top+h+26<=LIM-(i===data.length-1?0:0)){rows.push(rowOf(data[i],i));h+=26;i++}
   if(!rows.length||rows.length===1&&i<data.length){rows.push(rowOf(data[i],i));h+=26;i++}
   const yEnd=pgGrid(cur,L,top,cols,rows,S);
-  if(i>=data.length){if(yEnd+TAIL<=LIM+30){pgTail02(cur,S,pk,yEnd+PG_LH*1.6);pages.push(cur.it);break}pages.push(cur.it);const t2=pgTools();pgTail02(t2,S,pk,80);pages.push(t2.it);break}
+  if(i>=data.length){if(yEnd+TAIL<=LIM+6){pgTail02(cur,S,pk,yEnd+PG_LH*1.6);pages.push(cur.it);break}pages.push(cur.it);const t2=pgTools();pgTail02(t2,S,pk,80);pages.push(t2.it);break}
   pages.push(cur.it);cur=pgTools();cur.T(L,72,PG_FS,"FORM 02 (lanjutan)",{b:1});top=88}
  return pages}
 function pgTail02(tl,S,pk,y){const{T,Sg}=tl,cx1=170,cx2=410,nm=v=>String(v||"").trim()?"("+String(v).toUpperCase()+")":"(........................................)";
@@ -213,13 +215,16 @@ function pgLayoutEV(c,S){const all=(c.foto||[]).map((f,i)=>({f,i})).filter(o=>o.
  for(let a=0;a<all.length;a+=isi){const grp=all.slice(a,a+isi),n=grp.length,tl=pgTools(),{T}=tl;
   T(297.64,86,15,"EVIDEN LEMBUR",{b:1,a:"c"});
   const cap=[c.nama,c.tanggal?fmtDate(c.tanggal):"",c.lokasi].filter(Boolean).join("  -  ");if(cap)T(297.64,104,9.5,cap,{a:"c"});
-  const m=per==="auto"?n:+per,cols=m<=2?1:2,rows=m===1?1:m===2?2:m<=4?2:3,gx=16,gy=14,x0=PG_L,y0=122,W=PG_W,H=800-y0,cw=(W-gx*(cols-1))/cols,ch=(H-gy*(rows-1))/rows;
+  const m=per==="auto"?n:+per,cols=m<=2?1:2,rows=m===1?1:m===2?2:m<=4?2:3,gx=16,gy=14,x0=PG_L,y0=122,W=PG_W,H=800-PG_SHIFT-y0,cw=(W-gx*(cols-1))/cols,ch=(H-gy*(rows-1))/rows;
   grp.forEach((o,i)=>{const f=o.f,col=i%cols,row=Math.floor(i/cols),cx=x0+col*(cw+gx),cy=y0+row*(ch+gy),ar=(f.w>0&&f.h>0)?f.w/f.h:4/3,k=Math.min(250,Math.max(20,+f.skala||100))/100;
    let bw=cw,bh=bw/ar;if(bh>ch){bh=ch;bw=bh*ar}const w=bw*k,h=bh*k,cx0=cx+cw/2,dx=+f.dx||0,dy=+f.dy||0;
    /* x,y,w,h = posisi akhir; cx0,y0,bw,bh = ukuran dasar sel (dipakai pratinjau saat foto digeser/diubah ukurannya langsung di surat) */
    tl.it.push({k:"i",fi:o.i,src:f.src,x:cx0-w/2+dx,y:cy+dy,w,h,cx0,y0:cy,bw,bh})});
   pages.push(tl.it)}
  return pages}
+/* geser semua elemen halaman ke bawah sebesar d pt */
+function pgShift(items,d){return items.map(e=>{const o={...e};if("y" in o)o.y+=d;if("y0" in o)o.y0+=d;if("y1" in o){o.y1+=d;o.y2+=d}if("cy" in o)o.cy+=d;return o})}
+function pgLogoItem(){if(typeof LOGO==="undefined"||!LOGO.pln)return null;const w=PG_LOGO_W,h=w*60/174;return{k:"g",src:LOGO.pln,x:PG_R-w,y:30,w,h}}
 /* ---------- daftar halaman menurut urutan pedoman ----------
    sel = kode form yang dipilih; urut = "form" (semua Form 03, lalu semua Form 04 ...) atau "pegawai" (Form 03,04,05 pegawai 1, dst) */
 function pgPages(list,S,pk,sel,urut){S={...PG_DEF,...S};const P=[],has=k=>sel.includes(k),per=(k,fn)=>list.forEach((c,i)=>P.push({f:k,i,store:"e",items:fn(c,S)}));
@@ -229,4 +234,5 @@ function pgPages(list,S,pk,sel,urut){S={...PG_DEF,...S};const P=[],has=k=>sel.in
  const evp=(c,i)=>pgLayoutEV(c,S).forEach((it,n)=>P.push({f:"EV",i,store:"e",n,items:it}));
  if(urut==="pegawai")list.forEach((c,i)=>ks.forEach(k=>P.push({f:k,i,store:"e",items:fm[k](c,S)})));else ks.forEach(k=>per(k,fm[k]));
  if(has("F08"))P.push({f:"F08",i:null,store:"k",items:pgLayoutF08(list,S,pk)});
- if(has("EV"))list.forEach(evp);return P}
+ if(has("EV"))list.forEach(evp);
+ const lg=String(S.logoOn)!=="0"?pgLogoItem():null;if(lg)P.forEach(pg=>{pg.items=pgShift(pg.items,PG_SHIFT);pg.items.unshift(lg)});return P}

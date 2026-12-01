@@ -1,5 +1,5 @@
 "use strict";
-/* Logo PLN Nusa Daya (blok bawah surat Lembur HAR) yang bisa diganti dengan foto unggahan.
+/* Logo PLN Nusa Daya (blok bawah surat Lembur TAD) yang bisa diganti dengan foto unggahan.
    Disimpan di DB.settings (logoNd = data URL PNG/JPEG, logoNdAr = lebar/tinggi, logoNdSkala = persen), sehingga ikut Ekspor/Impor JSON.
    Kosong = pakai logo bawaan (LOGO.nd). Pratinjau, cetak, dan PDF memakai logoNdInfo() yang sama. */
 const LOGO_ND_BOX={x:48.2,y:412.4,w:57.5,h:20.8};
@@ -41,7 +41,7 @@ function logoNdPanel(){
  <div class="logo-nd-ac"><label class="g imp">Unggah foto logo<input type="file" id="logoNdFile" accept="image/png,image/jpeg,image/webp" hidden></label>
  <button class="g" id="logoNdReset" type="button">Pakai logo bawaan</button>
  <span class="logo-nd-sz"><label for="logoNdSkala">Ukuran</label><input type="range" id="logoNdSkala" min="50" max="200" step="5"><output id="logoNdOut"></output></span></div></div>
- <p class="hint">Logo baru muncul di pratinjau, cetak, dan PDF surat Lembur HAR. PNG transparan paling baik; margin kosong dipotong otomatis. Tersimpan di browser ini dan ikut dalam Ekspor JSON.</p></div>`;
+ <p class="hint">Logo baru muncul di pratinjau, cetak, dan PDF surat Lembur TAD. PNG transparan paling baik; margin kosong dipotong otomatis. Tersimpan di browser ini dan ikut dalam Ekspor JSON.</p></div>`;
 }
 function logoNdSync(){
  const i=logoNdInfo(),pv=document.getElementById("logoNdPv");if(!pv)return;

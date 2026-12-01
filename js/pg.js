@@ -104,6 +104,7 @@ function pgHtml(pg){const o=[],st=pgStoreOf(pg);if(!st)return"";
    o.push(`<div class="pg-t" style="left:${x.toFixed(2)}pt;top:${e.y.toFixed(2)}pt;font-size:${e.s}pt;line-height:${(e.s*1.117).toFixed(2)}pt;${al}${e.b?"font-weight:bold;":""}${e.i?"font-style:italic;":""}">${esc(e.t)}</div>`)}
   else if(e.k==="l"){const h=e.y1===e.y2;o.push(`<div class="pg-l" style="left:${(h?e.x1:e.x1-e.w/2).toFixed(2)}pt;top:${(h?e.y1-e.w/2:e.y1).toFixed(2)}pt;width:${h?(e.x2-e.x1).toFixed(2):e.w}pt;height:${h?e.w:(e.y2-e.y1).toFixed(2)}pt"></div>`)}
   else if(e.k==="i"){const on=pg.store==="e"&&pg.i===pgIdx&&pgFotoSel===e.fi;o.push(`<div class="pg-fo${on?" sel":""}" data-fi="${e.fi}" data-cx="${e.cx0.toFixed(2)}" data-y0="${e.y0.toFixed(2)}" data-bw="${e.bw.toFixed(2)}" data-bh="${e.bh.toFixed(2)}" title="Seret: geser · tarik kotak biru atau roda mouse: ukuran" style="left:${e.x.toFixed(2)}pt;top:${e.y.toFixed(2)}pt;width:${e.w.toFixed(2)}pt;height:${e.h.toFixed(2)}pt"><img alt="" draggable="false" src="${e.src}"><i class="fh"></i></div>`)}
+  else if(e.k==="g")o.push(`<img class="pg-lg" alt="" draggable="false" src="${e.src}" style="left:${e.x.toFixed(2)}pt;top:${e.y.toFixed(2)}pt;width:${e.w.toFixed(2)}pt;height:${e.h.toFixed(2)}pt">`);
   else if(e.k==="w")o.push(`<div class="pg-l" style="background:#fff;left:${e.x.toFixed(2)}pt;top:${e.y.toFixed(2)}pt;width:${e.w}pt;height:${e.h.toFixed(2)}pt"></div>`);
   else if(e.k==="s"){const s=e.src||(e.nama?sigLookup(e.nama):"");if(!s)continue;const p=(st.sigPos||{})[e.key]||{},bw=e.w||105,bh=e.h||56,sk=pgStKey(pg),on=pgSel&&pgSel.p===e.key&&pgSel.s===sk;
    o.push(`<div class="pg-sig" style="left:${(e.cx-bw/2).toFixed(2)}pt;top:${(e.cy-bh/2).toFixed(2)}pt;width:${bw}pt;height:${bh}pt"><span class="sgb${on?" sel":""}" data-p="${e.key}" data-s="${sk}" title="Seret: geser · roda mouse: ukuran" style="--s:${p.s||1};transform:translate(${p.x||0}mm,${p.y||0}mm) scale(${p.s||1})"><img src="${s}" alt="" draggable="false" style="max-width:${bw}pt;max-height:${bh}pt"><i class="sgh"></i></span></div>`)}}
@@ -201,6 +202,7 @@ async function pgPdfPage(pdf,pg,list,pk){pdf.setTextColor(0,0,0);pdf.setDrawColo
   if(e.k==="t"){pdf.setFont("helvetica",e.b&&e.i?"bolditalic":e.b?"bold":e.i?"italic":"normal");pdf.setFontSize(e.s);pdf.text(pgTxt(e.t),e.x,e.y+.905*e.s,{align:e.a==="c"?"center":e.a==="r"?"right":"left"})}
   else if(e.k==="l"){pdf.setLineWidth(e.w);pdf.line(e.x1,e.y1,e.x2,e.y2)}
   else if(e.k==="w"){pdf.setFillColor(255,255,255);pdf.rect(e.x,e.y,e.w,e.h,"F")}
+  else if(e.k==="g"){try{pdf.addImage(e.src,"PNG",e.x,e.y,e.w,e.h)}catch(x){}}
   else if(e.k==="i"){try{pdf.addImage(e.src,"JPEG",e.x,e.y,e.w,e.h,undefined,"FAST")}catch(x){}pdf.setDrawColor(0,0,0);pdf.setLineWidth(.6);pdf.rect(e.x,e.y,e.w,e.h,"S")}
   else if(e.k==="s"){const s=e.src||(e.nama?sigLookup(e.nama):"");if(s)sigs.push({src:s,key:e.key,cx:e.cx,cy:e.cy,bw:e.w||105,bh:e.h||56})}}
  for(const g of sigs){const im=await loadImg(g.src);if(!im)continue;const o=((st.sigPos||{})[g.key])||{x:0,y:0,s:1};
@@ -255,14 +257,15 @@ $("pg-rList").onclick=async e=>{const id=e.target.dataset.o||e.target.dataset.x;
 $("pg-rPdf").onclick=()=>pgPdf(pgRiFilter().map(r=>({...pgBlank(pgS()),...JSON.parse(JSON.stringify(r))})),false);
 $("pg-rDelAll").onclick=async()=>{if(PGDB.records.length&&await ask("Hapus SEMUA "+PGDB.records.length+" surat dari riwayat? Tidak bisa dibatalkan.")){PGDB.records=[];pgSave();pgRenderRi()}};
 /* ===== pengaturan ===== */
-const PGSF=[["#","Unit dan kop"],["unitInduk","Unit Induk"],["unitPelaksana","Unit Pelaksana"],["unitLayanan","Unit Layanan (bidang/unit bawaan)"],["kota","Kota/tempat surat"],["ptInduk","Nama perusahaan (Form 01 dan 02)","full"],["kodeUnit","Kode unit pada nomor surat (mis. F01080000)"],["zona","Zona waktu"],
+const PGSF=[["#","Unit dan kop"],["unitInduk","Unit Induk"],["unitPelaksana","Unit Pelaksana"],["unitLayanan","Unit Layanan (bidang/unit bawaan)"],["kota","Kota/tempat surat"],["ptInduk","Nama perusahaan (Form 01 dan 02)","full"],["kodeUnit","Kode unit pada nomor surat (mis. F01080000)"],["zona","Zona waktu"],["logoOn","Logo PLN di kanan atas setiap halaman","bool"],
  ["#","Penandatangan (nama harus sama dengan tab Tanda Tangan agar gambar terpasang)"],["mgrNama","Manager UPT - nama"],["mgrNip","Manager UPT - NIP"],["mgrJab","Jabatan di Form 01 (Menyetujui)"],["mgrUptJab","Jabatan di Form 02 dan Form 08"],
  ["asmanNama","Asman/MUL - nama"],["asmanNip","Asman/MUL - NIP"],["asmanJab","Jabatan Asman/MUL (Form 03, 04, 05)"],["asmanAjuJab","Jabatan pengaju (Form 02, \"Diajukan oleh\")"],["mdNama","MD/MDPU - nama"],["mdJab","Jabatan MD/MDPU"],
  ["#","Bawaan formulir"],["jenisDef","Jenis pekerjaan bawaan"],["koordDef","Koordinator pekerjaan bawaan"],
  ["#","Form Kendali Anggaran (Lampiran VIII)"],["kBulan","Bulan form","month"],["kPagu","Pagu anggaran lembur (Rp)"],["kTglPagu","Tanggal pagu","date"],["kRealNilai","Realisasi bulan lalu - nilai (Rp)"],["kRealTgl","Realisasi bulan lalu - tanggal","date"],["kRealKet","Realisasi - keterangan (kosong = otomatis)","full"],
  ["kEstNilai","Estimasi bulan ini - nilai (kosong = jumlah biaya Form 02)"],["kEstTgl","Estimasi bulan ini - tanggal","date"],["kEstKet","Estimasi - keterangan (kosong = otomatis)","full"]];
 function pgBuildSet(){const S=pgS(),nm=DB.sigs.map(p=>`<option value="${esc(p.name)}">`).join("");
- $("pg-seForm").innerHTML=`<datalist id="pg-dlSig">${nm}</datalist>`+PGSF.map(([k,l,t])=>{if(k==="#")return`<h4 class="sec">${l}</h4>`;const ty=t==="date"?"date":t==="month"?"month":"text",ls=/Nama$|nama$/.test(l)&&k.endsWith("Nama")?' list="pg-dlSig"':"";
+ $("pg-seForm").innerHTML=`<datalist id="pg-dlSig">${nm}</datalist>`+PGSF.map(([k,l,t])=>{if(k==="#")return`<h4 class="sec">${l}</h4>`;if(t==="bool")return`<div class="fld"><label>${l}</label><select data-sk="${k}"><option value="1"${String(S[k])!=="0"?" selected":""}>Tampilkan</option><option value="0"${String(S[k])==="0"?" selected":""}>Sembunyikan</option></select></div>`;
+  const ty=t==="date"?"date":t==="month"?"month":"text",ls=/Nama$|nama$/.test(l)&&k.endsWith("Nama")?' list="pg-dlSig"':"";
   return`<div class="fld${t==="full"?" fw":""}"><label>${l}</label><input data-sk="${k}" type="${ty}"${ls} value="${esc(S[k]??"")}"></div>`}).join("")}
 $("pg-seSave").onclick=()=>{$("pg-seForm").querySelectorAll("[data-sk]").forEach(el=>{PGDB.settings[el.dataset.sk]=el.value.trim()});pgSave();pgUpdate();toast("Pengaturan Lembur Pegawai disimpan.")};
 $("pg-exp").onclick=()=>{const b=new Blob([JSON.stringify(PGDB,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="lembur-pegawai-cadangan.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};

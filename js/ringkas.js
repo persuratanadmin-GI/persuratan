@@ -4,9 +4,11 @@
 (function(){
  try{
   var sub=document.getElementById("lemSub"),nav=document.getElementById("modes"),st=document.getElementById("st"),h=document.getElementById("lsH"),d=document.getElementById("lsD"),s2=document.getElementById("mdS");
-  /* Pilihan Lembur HAR / Lembur Driver digabung ke bar mode di header (tanpa bar sendiri), sehingga empat tombol mode selalu di posisi tetap.
+  /* Pilihan Lembur TAD / Lembur Driver / Lembur Pegawai digabung ke bar mode di header (tanpa bar sendiri), sehingga lima tombol mode selalu di posisi tetap.
      Tombol lama (mdL) disembunyikan lewat CSS; id dan fungsi semua tombol tidak berubah. */
-  if(nav&&h&&d&&s2){nav.insertBefore(h,s2);nav.insertBefore(d,s2);h.title="Surat Lembur HAR";d.title="Surat Lembur Driver";var pgb=document.getElementById("lsP");if(pgb){nav.insertBefore(pgb,s2);pgb.title="Surat Lembur Pegawai"}if(sub)sub.setAttribute("aria-hidden","true")}
+  if(nav&&h&&d&&s2){h.title="Surat Lembur TAD";d.title="Surat Lembur Driver";var pgb=document.getElementById("lsP"),r2=document.getElementById("mdR");if(pgb)pgb.title="Surat Lembur Pegawai";
+   /* urutan tombol mode di header: SPPD | Lembur Pegawai | Restitusi | Lembur TAD | Lembur Driver (appendChild memindahkan tombol yang sudah ada; id dan fungsi tidak berubah) */
+   [s2,pgb,r2,h,d].forEach(function(b){if(b)nav.appendChild(b)});if(sub)sub.setAttribute("aria-hidden","true")}
   if(st&&!st.title)st.title=(st.textContent||"").trim();
   document.querySelectorAll(".fx-meter").forEach(function(m){
    if(m.querySelector(".fx-m-info"))return;

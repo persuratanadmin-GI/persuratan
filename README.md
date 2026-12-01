@@ -202,12 +202,12 @@ Ikon dokumen di header diganti **logo PLN** (di semua tema; berkas `assets/pln-l
 
 ## Tampilan panel input yang lebih lega
 
-Panel input dibuat lebih lapang tanpa memperbesar ukurannya, dengan memadatkan "chrome" (bukan kolom isian): pilihan **Lembur HAR / Lembur Driver** digabung ke bar mode di header (empat tombol tetap: Lembur HAR, Lembur Driver, SPPD, Restitusi; posisinya tidak bergeser antarmode); legenda warna disembunyikan dan dibuka dengan tombol **i** di baris kelengkapan; kotak progres "kolom wajib terisi" menjadi satu baris tipis; bar tombol menjadi satu baris (draft, selesai, dan cetak tampil sebagai ikon dengan tooltip bila bar sempit); kotak pesan WhatsApp SPPD/Restitusi punya tombol **Ciutkan/Buka** (bawaan terbuka, pilihan diingat). Di layar 1366x768 area isian terlihat naik dari ±290 px menjadi ±470 px. Berkas: `css/ringkas.css` dan `js/ringkas.js` (dimuat paling akhir; menghapus keduanya mengembalikan tampilan semula).
+Panel input dibuat lebih lapang tanpa memperbesar ukurannya, dengan memadatkan "chrome" (bukan kolom isian): pilihan **Lembur TAD / Lembur Driver** digabung ke bar mode di header (empat tombol tetap: Lembur TAD, Lembur Driver, SPPD, Restitusi; posisinya tidak bergeser antarmode); legenda warna disembunyikan dan dibuka dengan tombol **i** di baris kelengkapan; kotak progres "kolom wajib terisi" menjadi satu baris tipis; bar tombol menjadi satu baris (draft, selesai, dan cetak tampil sebagai ikon dengan tooltip bila bar sempit); kotak pesan WhatsApp SPPD/Restitusi punya tombol **Ciutkan/Buka** (bawaan terbuka, pilihan diingat). Di layar 1366x768 area isian terlihat naik dari ±290 px menjadi ±470 px. Berkas: `css/ringkas.css` dan `js/ringkas.js` (dimuat paling akhir; menghapus keduanya mengembalikan tampilan semula).
 
 ## Surat Lembur Driver
 
-Di mode **Surat Lembur** ada pilihan **Lembur HAR** (surat SPK yang sudah ada) dan **Lembur Driver**. Lembur Driver memakai template `Form Surat Lembur Driver.pdf`
-(perihal Permintaan Lembur Driver kepada Direktur PT. Bumi Jasa Utama) dan Excel `Absensi Lembur Driver ULTG Parepare.xlsx`. Fungsinya sama dengan Lembur HAR:
+Di mode **Surat Lembur** ada pilihan **Lembur TAD** (surat SPK yang sudah ada) dan **Lembur Driver**. Lembur Driver memakai template `Form Surat Lembur Driver.pdf`
+(perihal Permintaan Lembur Driver kepada Direktur PT. Bumi Jasa Utama) dan Excel `Absensi Lembur Driver ULTG Parepare.xlsx`. Fungsinya sama dengan Lembur TAD:
 input manual atau dari WhatsApp (banyak surat sekaligus), pratinjau A4, tanda tangan dan paraf yang bisa digeser, simpan draft/selesai, riwayat, cetak, PDF, cadangan JSON.
 
 - **Isi surat:** tanggal lembur (tampil sebagai Hari / Tanggal), jam (Pukul), Tujuan, dan pemberi perintah (TL). Manager yang mengetahui tetap (Pengaturan).
@@ -284,9 +284,9 @@ Satu pesan WhatsApp (format sama dengan Form SPPD) mengisi tiga surat: **Remburs
 - Data tersimpan di localStorage `restitusi.v1` (terpisah dari `lembur.v1` dan `sppd.v1`). Aset gambar: `js/rs-assets.js`.
 - Uji: `node tests/rs.test.js`. CSS panel disalin dari aturan SPPD lewat `tools/mirror_css.py`.
 
-## Ganti logo PLN Nusa Daya (surat Lembur HAR)
+## Ganti logo PLN Nusa Daya (surat Lembur TAD)
 
-Di tab **Pengaturan** Lembur HAR, bagian Kop surat, tombol **Unggah foto logo** mengganti logo PLN Nusa Daya di blok bawah surat (pratinjau, cetak, dan PDF). Format PNG, JPG, atau WEBP (maks 3 MB); gambar diperkecil, margin kosong/putih dipotong otomatis, dan proporsinya dijaga. Penggeser **Ukuran** (50-200%) menyesuaikan besarnya, dan **Pakai logo bawaan** mengembalikan logo semula. Logo tersimpan di pengaturan (`logoNd`), jadi ikut Ekspor/Impor JSON. Logo PLN di blok atas tidak berubah.
+Di tab **Pengaturan** Lembur TAD, bagian Kop surat, tombol **Unggah foto logo** mengganti logo PLN Nusa Daya di blok bawah surat (pratinjau, cetak, dan PDF). Format PNG, JPG, atau WEBP (maks 3 MB); gambar diperkecil, margin kosong/putih dipotong otomatis, dan proporsinya dijaga. Penggeser **Ukuran** (50-200%) menyesuaikan besarnya, dan **Pakai logo bawaan** mengembalikan logo semula. Logo tersimpan di pengaturan (`logoNd`), jadi ikut Ekspor/Impor JSON. Logo PLN di blok atas tidak berubah.
 
 ## Efek bertema listrik/PLN
 
@@ -296,7 +296,7 @@ Tombol bergambar gelombang di pojok kanan atas header menyalakan atau mematikan 
 
 
 ## Lembur Pegawai (Form 01-05 dan Form Kendali Anggaran)
-Tombol **Lembur Pegawai** di header (di samping Lembur HAR dan Lembur Driver). Formatnya mengikuti Lampiran III-VIII "Pedoman Pelaksanaan Lembur Baru Pegawai" (10 November 2026):
+Tombol **Lembur Pegawai** di header (di samping Lembur TAD dan Lembur Driver). Formatnya mengikuti Lampiran III-VIII "Pedoman Pelaksanaan Lembur Baru Pegawai" (10 November 2026):
 Form 01 Surat Usulan, Form 02 Surat Permohonan, Form 03 Surat Perintah Lembur, Form 04 Surat Pernyataan Menyetujui, Form 05 Laporan Realisasi, dan Form Kendali Anggaran (Lampiran VIII).
 - **Satu isian, banyak form.** Nama pegawai, tanggal, jam, lokasi, dan rincian pekerjaan dipakai di semua form. Form 03, 04, 05 dibuat per pegawai per tanggal; Form 01, 02, dan Kendali Anggaran merangkum seluruh daftar surat.
 - **Keluaran.** Bar "Keluaran" di atas pratinjau berupa dropdown yang terlipat secara bawaan (ringkasannya menampilkan jumlah form, susunan, dan bentuk PDF); klik untuk membuka. Isinya memilih form yang dibuat, susunan halaman (per form atau per pegawai), dan bentuk PDF (satu berkas gabungan atau satu berkas per form). Urutan halaman mengikuti pedoman.
@@ -306,3 +306,7 @@ Form 01 Surat Usulan, Form 02 Surat Permohonan, Form 03 Surat Perintah Lembur, F
 - **Kejadian penting (Form 05 butir 6)** dibiarkan kosong (titik-titik) bila tidak diisi.
 - Data tersimpan terpisah di browser (`pegawai.v1`); ada ekspor/impor JSON di tab Pengaturan. Berkas: `js/pg-logic.js` (tata letak), `js/pg.js` (antarmuka), `css/pegawai.css`. Uji: `node tests/pegawai-regression.js`.
 - **Eviden Lembur (foto).** Di paling bawah formulir Input ada bagian "Eviden Lembur (foto)". Foto yang dipilih (maks. 12 per surat, otomatis dikecilkan) dicetak pada halaman A4 berjudul **EVIDEN LEMBUR** (judul di tengah, di bawahnya nama, tanggal, dan lokasi), diletakkan di paling akhir paket (setelah Form Kendali Anggaran). Pilihan "Foto per halaman" (otomatis, 1, 2, 4, atau 6) mengatur susunan; klik sebuah miniatur untuk mengatur ukurannya (20-250%) dan menggeser urutannya. Foto juga bisa diedit **langsung di surat**, seperti tanda tangan: seret untuk menggeser, tarik kotak biru di sudut kanan bawah atau putar roda mouse untuk ukuran, tombol panah untuk geser halus (Shift = lebih jauh). Posisi dan ukuran yang tampil di pratinjau sama dengan di PDF dan cetak. Pegawai tanpa foto tidak mendapat halaman Eviden. Kotak "Eviden" di bar Keluaran mematikan/menyalakan halaman ini. Bila penyimpanan browser penuh, foto tidak ikut tersimpan di riwayat (tetap ikut PDF selama surat terbuka).
+
+## Urutan tombol mode dan nama Lembur TAD
+Tombol mode di header berurutan: **SPPD | Lembur Pegawai | Restitusi | Lembur TAD | Lembur Driver**. Mode yang sebelumnya bernama *Lembur HAR* kini bernama **Lembur TAD** (hanya nama tampilan; data, penyimpanan, dan fungsi tidak berubah).
+- **Logo PLN di kanan atas.** Setiap halaman Lembur Pegawai (Form 01-05, Kendali Anggaran, dan Eviden) memakai logo PLN di pojok kanan atas, dan seluruh isi halaman diturunkan satu baris (14,2 pt) agar ada ruangnya. Tab Pengaturan, kolom "Logo PLN di kanan atas setiap halaman", dapat menyembunyikannya (isi kembali ke posisi semula).

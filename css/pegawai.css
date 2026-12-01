@@ -326,3 +326,6 @@ html[data-theme="dark"] #pg-tab-in>.tabs{background:#0d1426}
 #pg-fsel #pg-fsBody[hidden]{display:none}
 #pg-fsel .fs-row:first-child{padding-top:8px}
 @media print{#pg-fsel{display:none!important}}
+
+/* logo PLN di kanan atas setiap halaman Lembur Pegawai */
+.pg-pg .pg-lg{position:absolute;pointer-events:none;-webkit-user-drag:none;user-select:none}

@@ -70,8 +70,11 @@ const ok = (n, c, i = "") => { (c ? pass++ : fail++); console.log((c ? "LULUS  "
   ok("P28 mematikan chip Form 02 menghapus halamannya dan memperbarui ringkasan", await page.evaluate(() => !pgPgs.some(p => p.f === "F02") && /dari/.test(document.querySelector("#pg-fsel .fs-sum").textContent)));
   await page.click('#pg-fsel .chip:has(input[data-f="F02"])'); await page.click("#pg-fsHead"); await page.waitForTimeout(100);
   ok("P29 klik kepala lagi melipat dropdown", await page.evaluate(() => document.getElementById("pg-fsBody").hidden && pgPgs.some(p => p.f === "F02")));
+  ok("P30 setiap halaman punya logo PLN di kanan atas (rata kanan margin, di atas isi surat)", await page.evaluate(() => pgPgs.length > 0 && pgPgs.every(p => { const g = p.items.find(e => e.k === "g"); return g && Math.abs(g.x + g.w - 531.28) < 0.5 && g.y < 40 && g.y + g.h < 62; })));
+  ok("P31 isi surat diturunkan satu baris (14,2 pt): teks 'FORM 03' berada 14,2 pt lebih rendah", await page.evaluate(() => { const t = pgPgs.find(p => p.f === "F03").items.find(e => e.k === "t" && e.t === "FORM 03"); return Math.abs(t.y - (72 - .905 * 11 + 14.2)) < 0.05; }));
+  ok("P32 pengaturan 'Sembunyikan' menghilangkan logo dan mengembalikan isi ke posisi semula", await page.evaluate(() => { PGDB.settings.logoOn = "0"; pgBuildSheets(); const p3 = pgPgs.find(p => p.f === "F03"), none = !pgPgs.some(p => p.items.some(e => e.k === "g")), t = p3.items.find(e => e.k === "t" && e.t === "FORM 03"), ok = Math.abs(t.y - (72 - .905 * 11)) < 0.05; PGDB.settings.logoOn = "1"; pgBuildSheets(); return none && ok; }));
   await page.click("#lsH"); await page.waitForTimeout(300);
-  ok("P10 pindah ke Lembur HAR: panel HAR tampil, panel Pegawai tersembunyi", await page.evaluate(() => !document.body.classList.contains("mode-pg") && !document.getElementById("left").hidden && document.getElementById("pg-left").hidden));
+  ok("P10 pindah ke Lembur TAD: panel HAR tampil, panel Pegawai tersembunyi", await page.evaluate(() => !document.body.classList.contains("mode-pg") && !document.getElementById("left").hidden && document.getElementById("pg-left").hidden));
   ok("P11 tidak ada error JS selama seluruh uji Lembur Pegawai", errs.length === 0, errs.join("|"));
   await browser.close();
   console.log(`\nRingkasan: ${pass} lulus, ${fail} gagal`); process.exit(fail ? 1 : 0);
