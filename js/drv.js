@@ -44,12 +44,12 @@ function dvHtml(c){const o=[];for(const e of dvLayout(c,dvSet0())){
   o.push(`<div class="dv-sig" style="left:${(e.cx-bw/2).toFixed(2)}pt;top:${(e.cy-bh/2).toFixed(2)}pt;width:${bw.toFixed(2)}pt;height:${bh.toFixed(2)}pt"><span class="sgb${dvSel===e.key&&c===dvCur?" sel":""}" data-p="${e.key}" title="Seret: geser · roda mouse: ukuran" style="--s:${p.s||1};transform:translate(${p.x||0}mm,${p.y||0}mm) scale(${p.s||1})"><img src="${s}" alt="ttd" draggable="false" style="${e.ex?`width:${e.w.toFixed(2)}pt;height:${e.h.toFixed(2)}pt;`:""}max-width:${bw.toFixed(2)}pt;max-height:${bh.toFixed(2)}pt"><i class="sgh"></i></span></div>`)}}
  return`<div class="dv-pg">${o.join("")}</div>`}
 function dvTitleOf(i){const c=dvBatch[i];return"Surat "+(i+1)+" dari "+dvBatch.length+" · "+(dvLabelDriver([c])||"(driver belum diisi)")+" · "+(c.tanggal?fmtDate(c.tanggal):"(tanggal?)")+(c.excelAt?" · Excel \u2714":"")}
-function dvBuildSheets(){$("dv-sheets").innerHTML=dvBatch.map((c,i)=>`<div class="lw${i===dvIdx?" act":""}" data-i="${i}"><div class="lbar"><span class="lt">${esc(dvTitleOf(i))}</span></div><div class="shwrap"><div class="shbox"><div class="sheet">${dvHtml(c)}</div></div></div></div>`).join("");
+function dvBuildSheets(){$("dv-sheets").innerHTML=dvBatch.map((c,i)=>`<div class="lw${i===dvIdx?" act":""}" data-i="${i}"><div class="lbar"><span class="lt">${esc(dvTitleOf(i))}</span></div><div class="shwrap"><div class="shbox"><div class="sheet">${dvHtml(c)}</div></div></div></div>`).join("")+(typeof dvXlSheets==="function"?dvXlSheets():"");
  const bb=$("dv-batchbar");bb.hidden=dvBatch.length<2;bb.innerHTML=`<b>${dvBatch.length} surat</b> ${dvBatch.map((c,i)=>`<button class="g" data-go="${i}">${i+1}</button>`).join(" ")} <button class="b nv" id="dv-pdfAktif">PDF surat ini</button> <button class="g" id="dv-hapusAktif">Hapus surat ini</button>`;dvFit()}
 function dvFit(){const p=$("dv-pane"),w=p.clientWidth-48;if(w<=0)return;const s=Math.min(1,w/794);dvScale=s;document.querySelectorAll("#dv-sheets .shbox").forEach(b=>b.style.transform=`scale(${s})`);document.querySelectorAll("#dv-sheets .shwrap").forEach(b=>{b.style.height=1123*s+"px";b.style.width=794*s+"px"})}
 window.addEventListener("resize",()=>{if(!$("dv-pane").hidden)dvFit()});
 function dvUpdate(){if(dvCur!==dvBatch[dvIdx]){dvBatch=[dvCur];dvIdx=0}
- if($("dv-sheets").children.length!==dvBatch.length)dvBuildSheets();else{const lw=$("dv-sheets").children[dvIdx];lw.querySelector(".sheet").innerHTML=dvHtml(dvCur);lw.querySelector(".lt").textContent=dvTitleOf(dvIdx)}
+ if($("dv-sheets").querySelectorAll(".lw[data-i]").length!==dvBatch.length)dvBuildSheets();else{const lw=$("dv-sheets").children[dvIdx];lw.querySelector(".sheet").innerHTML=dvHtml(dvCur);lw.querySelector(".lt").textContent=dvTitleOf(dvIdx);if(typeof dvXlRender==="function")dvXlRender()}
  dvPersist();dvButtons();if(dvSel&&!document.querySelector('#dv-sheets .lw.act .sgb[data-p="'+dvSel+'"]'))dvSelect(null);
  const m=dvMissing(dvCur),sn=[],S=dvSet0();if(dvCur.pemberiName&&!dvSigImg(dvCur.pemberiName))sn.push("pemberi perintah");if(S.mgrNama&&!dvSigImg(S.mgrNama))sn.push("manager");if(!dvSet0().paraf)sn.push("paraf (unggah di Pengaturan)");
  $("dv-hint").textContent=[m.length?"Belum lengkap: "+m.join(", "):"",sn.length?"Tanda tangan belum terdaftar: "+sn.join(", ")+" (tab Tanda Tangan)":""].filter(Boolean).join(" · ")}
@@ -58,7 +58,7 @@ function dvActive(i){dvIdx=i;dvCur=dvBatch[i];document.querySelectorAll("#dv-she
 $("dv-batchbar").onclick=async e=>{if(e.target.id==="dv-pdfAktif"){dvPdf([dvCur]);return}
  if(e.target.id==="dv-hapusAktif"&&dvBatch.length>1&&await ask("Hapus surat "+(dvIdx+1)+" dari daftar? (Riwayat yang sudah tersimpan tidak terhapus.)")){dvBatch.splice(dvIdx,1);dvIdx=Math.min(dvIdx,dvBatch.length-1);dvCur=dvBatch[dvIdx];dvBuildForm();dvBuildSheets();dvUpdate();return}
  const g=e.target.dataset.go;if(g!==undefined){dvActive(+g);$("dv-sheets").children[+g].scrollIntoView({block:"nearest"})}};
-$("dv-sheets").addEventListener("click",e=>{const lw=e.target.closest(".lw");if(!lw)return;const i=+lw.dataset.i;if(i!==dvIdx)dvActive(i)});
+$("dv-sheets").addEventListener("click",e=>{const lw=e.target.closest(".lw");if(!lw||lw.dataset.i===undefined)return;const i=+lw.dataset.i;if(i!==dvIdx)dvActive(i)});
 /* tanda tangan: seret & ubah ukuran (posisi disimpan per surat) */
 const DVSGN={G:"Pemberi perintah (TL)",M:"Mengetahui (Manager)",PF:"Paraf"};
 function dvPos(p){dvCur.sigPos=dvCur.sigPos||{};return dvCur.sigPos[p]=dvCur.sigPos[p]||{x:0,y:0,s:1}}
@@ -120,6 +120,7 @@ async function dvPdf(list){if(pdfBusy)return;if(!list.length){toast("Tidak ada s
  pdfBusy=true;
  try{const pdf=new window.jspdf.jsPDF({unit:"pt",format:"a4",orientation:"portrait",compress:true});
   for(let i=0;i<list.length;i++){toast("Membuat PDF: surat "+(i+1)+" dari "+list.length+"...");if(i)pdf.addPage("a4","portrait");await dvPdfLetter(pdf,list[i])}
+  if(typeof dvXlPages==="function"){const xp=dvXlPages(list);if(xp.length){toast("Membuat PDF: menyusun halaman Daftar Hadir (Excel)...");for(const pg of xp){pdf.addPage("a4","portrait");await dvXlPdfPage(pdf,pg)}}}
   const name=dvNamaBerkas(list),blob=pdf.output("blob");let dl=null;try{dl=window.claude&&await window.claude.use("downloads")}catch(e){}
   if(dl){try{await dl.save({filename:name,data:blob});toast("PDF disimpan: "+list.length+" surat.")}catch(e){toast(e&&e.code==="declined"?"Unduhan dibatalkan.":"Unduhan gagal ("+(e&&e.code||"error")+").")}}
   else{pdf.save(name);toast("PDF dibuat: "+list.length+" surat.")}
@@ -128,7 +129,7 @@ $("dv-bPdf").onclick=()=>dvPdf(dvBatch);
 /* ===== tab, mode ===== */
 function dvTab(t){for(const x of["in","pe","ri","se"])$("dv-tab-"+x).hidden=x!==t;document.querySelectorAll("#dv-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="pe")dvRenderDr();if(t==="ri")dvRenderRi();if(t==="se")dvBuildSet()}
 $("dv-tabs").onclick=e=>{if(e.target.dataset.t)dvTab(e.target.dataset.t)};
-function dvEnter(){dvBuildForm();dvBuildSheets();dvUpdate();setTimeout(dvFit,50)}
+function dvEnter(){if(typeof dvXlBuildUi==="function")dvXlBuildUi();dvBuildForm();dvBuildSheets();dvUpdate();setTimeout(dvFit,50)}
 /* ===== driver ===== */
 let dvEditD=null;
 function dvRenderDr(){const q=dvNorm($("dv-peQ").value),l=DVDB.drivers.filter(d=>dvNorm(d.nama).includes(q)).sort((a,b)=>a.nama.localeCompare(b.nama));

@@ -1,0 +1,14 @@
+/* Lembur Driver: halaman 2 (Daftar Hadir Excel) - garis tabel, tanda tangan, dan panel penandatangan. Hanya tampilan layar/cetak halaman. */
+.dv-pg .dv-l{position:absolute;background:#000}
+.dv-pg .dv-xg{object-fit:contain}
+#dv-sheets .lw.xl .lt{font-size:12px}
+#dv-xlbox{margin:6px 0 4px;padding:12px 14px;border:1px solid var(--c-border,#d8dee9);border-radius:14px;background:var(--c-surface,#fff)}
+#dv-xlbox .sec{margin-top:0}
+#dv-xlbox .xl-on{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:600;cursor:pointer}
+#dv-xlbox .xl-on input{width:auto;margin:3px 0 0}
+#dv-xlbox table.xlt{width:100%;margin:8px 0}
+#dv-xlbox table.xlt input{width:100%;min-height:0;height:34px;padding:0 10px;box-sizing:border-box}
+#dv-xlbox table.xlt td{padding:3px 4px;vertical-align:middle}
+#dv-xlbox .xlok{white-space:nowrap;font-size:12px;font-weight:700;color:#17663f;width:1%}
+#dv-xlbox .fld{margin-top:6px}
+@media print{#dv-xlbox{display:none!important}}
