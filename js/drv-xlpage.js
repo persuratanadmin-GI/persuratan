@@ -66,7 +66,9 @@ function dvXlTail(tl,xs,cw,y,S,tt,model){const{T}=tl,FSZ=9.5,LHT=11;
  tt.forEach((t,i)=>{const[a,b]=DVXL_SLOT[i],w=xs[b]-xs[a]-6,ls=wrap(t.label,w,false);maxLab=Math.max(maxLab,ls.length);ls.forEach((s,k)=>T(cx(a,b),ly+k*LHT,FSZ,s,{a:"c"}))});
  const gy=ly+maxLab*LHT+4,ny=gy+66;
  tt.forEach((t,i)=>{const[a,b]=DVXL_SLOT[i],w=xs[b]-xs[a]-6,ls=wrap(t.nama,w,true);ls.forEach((s,k)=>T(cx(a,b),ny+k*LHT,FSZ,s,{b:1,a:"c"}));
-  const g=t.nama?sigLookup(t.nama):"";if(g)tl.it.push({k:"g",src:g,cx:cx(a,b),cy:gy+30,w:Math.min(92,w),h:60,key:"X"+(i+1)})})}
+  const g=t.nama?sigLookup(t.nama):"";if(g)tl.it.push({k:"g",src:g,cx:cx(a,b),cy:gy+30,w:Math.min(92,w),h:60,key:"X"+(i+1)})});
+ /* stempel Manager (js/drv-stempel.js) bila dipilih "pasang juga di halaman 2": di atas tanda tangan Manajer, menimpa sebagian nama */
+ if(S.stempel&&S.stempelXl){const ar=+S.stempelAr>0?+S.stempelAr:1,sw=Math.min(66,+S.stempelW||66),[a0,b0]=DVXL_SLOT[0];tl.it.push({k:"g",src:S.stempel,cx:cx(a0,b0)+2,cy:gy+40,w:sw,h:sw/ar,key:"ST"})}}
 /* ---- halaman untuk daftar surat ---- */
 function dvXlPages(list){if(!DVXL.on)return[];const ent=dvXlEntri(list);if(!ent.length)return[];const S=dvSet0(),tt=dvXlTtd();let out=[];
  try{dxKelompok(ent).forEach(g=>{const model={nama:g.nama,bulan:g.mk,entries:[],blockStart:null};dxMerge(model,g.list);out=out.concat(dvXlLayout(model,S,tt))})}catch(e){console.error("dvXlPages",e);return[]}

@@ -80,6 +80,8 @@ function dvLayout(c,S){S={...DV_DEF,...S};const it=[],FS=9.24,LH=13.33,SZ=FS*DV_
  T(cl,403.49+ex,c.pemberiJab||("TL "+D(30)),{a:"c"});T(cr,403.49+ex,S.mgrJab,{a:"c"});
  T(cl,443.47+ex+TT,c.pemberiName?String(c.pemberiName).toUpperCase():D(30),{a:"c",b:1});T(cr,443.47+ex+TT,String(S.mgrNama||"").toUpperCase(),{a:"c",b:1});
  it.push({k:"s",key:"G",nama:c.pemberiName,cx:dvX(cl),cy:dvY(423.5+ex+TT/2),w:105,h:56+TT*DV_PS},{k:"s",key:"M",nama:S.mgrNama,cx:dvX(cr),cy:dvY(423.5+ex+TT/2),w:105,h:56+TT*DV_PS});
+ /* stempel Manager (diunggah di Pengaturan, js/drv-stempel.js): menimpa sebagian tanda tangan dan nama Manager; posisi dan ukuran bisa diatur per surat (kunci "ST") */
+ if(S.stempel){const ar=+S.stempelAr>0?+S.stempelAr:1,sw=+S.stempelW>0?+S.stempelW:80;it.push({k:"s",key:"ST",src:S.stempel,ex:1,w:sw,h:sw/ar,cx:dvX(cr)-26,cy:dvY(423.5+ex+TT/2+14)})}
  /* kaki halaman */
  T(71.47,735.86,S.alm1,{s:7.39});T(71.47,745.68,S.alm2,{s:7.42});
  T(71.47,755.4,"W",{s:7.39,b:1,col:"#244061"});T(80.86,755.4,S.web,{s:7.39});T(127.78,755.4,"T",{s:7.39,b:1,col:"#244061"});T(134.2,755.4,S.telp,{s:7.39});

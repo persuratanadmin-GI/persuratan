@@ -12,3 +12,14 @@
 #dv-xlbox .xlok{white-space:nowrap;font-size:12px;font-weight:700;color:#17663f;width:1%}
 #dv-xlbox .fld{margin-top:6px}
 @media print{#dv-xlbox{display:none!important}}
+
+/* ===== stempel Manager (Pengaturan Lembur Driver) ===== */
+#dv-stBox .stp-prev{margin-top:8px;min-height:0}
+#dv-stBox #dv-stImg{display:block;max-height:110px;max-width:170px;object-fit:contain;border:1px solid var(--c-border,#d8dee9);border-radius:10px;padding:6px;
+ background:#fff linear-gradient(45deg,#e8ecf3 25%,transparent 25%,transparent 75%,#e8ecf3 75%),linear-gradient(45deg,#e8ecf3 25%,transparent 25%,transparent 75%,#e8ecf3 75%);background-size:14px 14px;background-position:0 0,7px 7px}
+#dv-stBox #dv-stImg[hidden]{display:none}
+#dv-stBox .stp-r{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-weight:600}
+#dv-stBox .stp-r input[type=range]{flex:1 1 140px;width:auto;padding:0;margin:0}
+#dv-stBox .stp-r b{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+#dv-stBox .stp-c{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600;cursor:pointer}
+#dv-stBox .stp-c input{width:auto;margin:0}
